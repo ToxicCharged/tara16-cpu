@@ -13,10 +13,10 @@ Built by Shaurya Rathi and Shreyas Sangarshan S.
 | File | What it is |
 |---|---|
 | `TARA16.circ` | The whole computer. Open this in Logisim-evolution (v4.1.0). The top-level circuit is `main`. |
-| `G01_microcode_gen.py` | Generates the control ROM image, and runs a few consistency checks on it. |
-| `G01_control_rom.hex` | A pre-generated ROM image, in case you don't want to run the script. |
+| `microcode_gen.py` | Generates the control ROM image, and runs a few consistency checks on it. |
+| `control_rom.hex` | A pre-generated ROM image, in case you don't want to run the script. |
 | `csv_to_hex.py` | Converts a TARA memory dump (CSV) into a RAM image for our circuit. |
-| `docs/G01_TARA16_documentation.pdf` | The full design report, with every sub-circuit explained and tested. |
+| `docs/TARA16_documentation.pdf` | The full design report, with every sub-circuit explained and tested. |
 
 ## Running a program
 
@@ -32,13 +32,13 @@ You'll need [Logisim-evolution](https://github.com/logisim-evolution/logisim-evo
 
 3. **Make the control ROM image** (skip this if you're happy with the included one).
    ```
-   python3 G01_microcode_gen.py
+   python3 microcode_gen.py
    ```
-   This writes `G01_control_rom.hex` and a log of the checks it ran.
+   This writes `control_rom.hex` and a log of the checks it ran.
 
 4. **Load both into the circuit.** In `TARA16.circ`:
    - Open the `ram_word` circuit, right-click the RAM, and choose *Load Image*. Pick your `_RAM.hex` file.
-   - Open the `control` circuit, right-click the ROM, and choose *Load Image*. Pick `G01_control_rom.hex`.
+   - Open the `control` circuit, right-click the ROM, and choose *Load Image*. Pick `control_rom.hex`.
 
 5. **Run it.** Go back to `main`, pulse `RST` once, then turn on clock ticks (or step `CLK` by hand). The program starts at address `0x0000`. When it hits `HLT` the machine stops, and you can read the results off the `DBG_R0` to `DBG_R7` outputs.
 
